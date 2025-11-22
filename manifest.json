@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Teleporter",
+  "version": "1.0",
+  "action": {
+    "default_title": "Tab Teleporter",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png", // For context menu, tabs, etc.
+    "48": "icon48.png", // For management page
+    "128": "icon128.png" // For installation/store
+  },
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

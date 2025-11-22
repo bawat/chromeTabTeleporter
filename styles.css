@@ -1,0 +1,29 @@
+/* styles.css */
+#teleport-zone {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 10px; /* Thin strip */
+    height: 100px;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 999999;
+    border-radius: 5px 0 0 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    color: white;
+    user-select: none;
+}
+
+#teleport-zone:hover {
+    width: 40px;
+    background: #2196F3;
+}
+
+#teleport-zone.active {
+    background: #4CAF50;
+}
